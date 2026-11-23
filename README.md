@@ -9,6 +9,7 @@
 ![Database](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Academic Year](https://img.shields.io/badge/Ann%C3%A9e-2026--2027-2ea44f?style=for-the-badge)
 
+Encadré par : Mohamed Ben Jazia
 </div>
 
 ---
@@ -25,9 +26,8 @@ Avant de démarrer, assurez-vous que votre environnement local dispose des outil
 | **Git** | `2.x` | Pour le clonage et la gestion de versions |
 
 > [!CAUTION]
-> **<span style="color:red">Pour utiliser Symfony 7 selon votre version de php , suivez les étapes suivantes :</span>**
+> **<span style="color:red">Pour utiliser Symfony 7 selon votre version de PHP, suivez les étapes suivantes :</span>**
 >
-
 > - **Pour utiliser avec PHP 8.2.x :** dans le fichier `composer.json`, chercher la ligne `phpunit/phpunit` et changer la version utilisée vers `^11.5`.
 > - **Pour PHP 8.3.x :** changer la version de `phpunit/phpunit` vers `^12.5`.
 > - **Ensuite, lancer la commande suivante :**
