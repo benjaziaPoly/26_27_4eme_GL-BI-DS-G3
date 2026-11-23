@@ -1,0 +1,44 @@
+{% extends 'template_job.html.twig' %}
+{% block title %}
+    {{ parent () }} - Détail JOb
+{% endblock %}
+{% block body %}
+    <h2>Détail Job</h2>
+    {% if job %}
+    <table class="table borderd">
+            {% if job.image is not null %}
+                <img src="{{ job.image.url }}" width="150" height="80"/>
+            {% endif %}
+            
+            <tr>
+                <td>Type</td> <td> {{ job.getType }}</td>
+            </tr>
+            <tr>
+                <td>compagnie</td> <td>{{ job.getCompany }}</td>
+            </tr>
+            <tr>
+                <td>Description</td><td>{{ job.getDescription }}</td>
+            </tr>
+            <tr>
+                <td>email</td><td> {{ job.getEmail }}</td>
+            </tr>
+            <tr>
+                <td>Date expiration</td><td> {{ job.getExpiresAt | date("d-m-Y") }}</td>
+            </tr>
+    </table>
+    {% if candidatures | length >0 %}
+      <h3>Liste des Candidatures</h3>
+      {% for c in candidatures %}
+        <ul>
+            <li> Nom & prenom : {{ c.candidat | upper }}</li>
+            <li> Contenu : {{ c.contenu }}</li>
+            <li> Date de dépot : {{ c.date | date("d-m-Y") }}</li>
+        </ul>
+     {% endfor %}
+    {% else %}
+        <strong>Aucune Candidature pour ce job!!</strong> 
+    {% endif %}    
+    {% else %}
+        <h2> Identifiant du Job Incorrect</h2>
+    {% endif %}    
+{% endblock %}

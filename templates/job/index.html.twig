@@ -1,0 +1,29 @@
+{% extends 'template_job.html.twig' %}
+{% block title %}
+    {{ parent () }} - Liste des JObs
+{% endblock %}
+{% block body %}
+    <h2>Liste des  Jobs</h2>
+    {% if jobs | length >0 %}
+    <table class="table borderd">
+        <tr>
+            <th>Type</th>
+            <th>compagnie</th>
+            <th>Description</th>
+             <th>email</th>
+            <th>Date expiration </th>
+        </tr>
+        {% for job in jobs %}
+            <>
+                <td> {{ job.getType }}</td>
+                 <td>{{ job.getCompany }}</td>
+                  <td>{{ job.getDescription }}</td>
+                   <td> {{ job.getEmail }}</td>
+                   <td> {{ job.getExpiresAt | date("d-m-Y") }}</td>
+            </tr>
+            {% endfor %}
+    </table>
+    {% else %}
+        <h2> Identifiant du Job Incorrect</h2>
+    {% endif %}    
+{% endblock %}

@@ -1,0 +1,21 @@
+<h2>Les indicateurs</h2>
+<table class="table table-bordred">
+    <thead>
+        <tr>
+            <th>Indicateurs</th>
+            <th>Valeur</th>
+            <th>Unités</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for indic in indicateurs %}
+        <tr>
+            <td>{{ indic.libelle }} </td>
+            <td>{{ indic.valeur|number_format(2,',',' ') }} </td>
+            <td>{{ indic.unite|default('. ') }} </td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
