@@ -1,0 +1,37 @@
+{% extends 'template_job.html.twig' %}
+{% block title %}
+    {{ parent () }} - Liste des Candidatures
+{% endblock %}
+{% block body %}
+    <h2>Liste des  Candidatures</h2>
+
+    
+        {% for msg in app.flashes('success') %}
+           <div class="alert-success">{{ msg }}</div>  
+        {% endfor %}
+    
+    {% if listcandidatures | length >0 %}
+    <table class="table borderd">
+        <tr>
+            <th>Nom du candidat</th>
+            <th>Contenu</th>
+            <th>Date</th>
+            <th></th>
+        </tr>
+        {% for cand in listcandidatures %}
+            <>
+                <td> {{ cand.candidat }}</td>
+                 <td>{{ cand.contenu }}</td>
+                 <td> {{ cand.date | date("d-m-Y") }}</td>
+                 <td>
+                    <a href="" class="btn btn-info">Détail</a>
+                    <a href="{{ path('edit_candidiature',{'id':cand.id}) }}" class="btn btn-success">Modifier</a>
+                    <a href="" class="btn btn-danger">Supprimer</a>
+                 </td>
+            </tr>
+            {% endfor %}
+    </table>
+    {% else %}
+        <h2> Aucune candidature </h2>
+    {% endif %}    
+{% endblock %}

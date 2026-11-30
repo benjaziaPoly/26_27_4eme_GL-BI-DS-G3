@@ -32,35 +32,13 @@ final class JobController extends AbstractController
      if($form->isSubmitted()){
         $em->persist($job);
         $em->flush();
+        return $this->redirectToRoute('list_job');
      }
-     //return view 
+     return $this->render('job/add.html.twig',['form'=>$form->createView()]);
 
     }
 
-    #[Route('/job/create-candidature', name:'job_add_candidature')]
-    public function addjobCandidature(Request $request, EntityManagerInterface $em){
-        $candidat=new Candidature();
-        $formBuilder=$this->createFormBuilder($candidat)
-           ->add('candidat',TextType::class, 
-                 ["label"=>"Candidat" , "attr"=> ["placeholder"=>"Nom & prenom Candidat"]])
-           ->add('contenu',TextType::class,  ["label"=>"Contenu"])
-           ->add('date',DateType::class)
-           ->add('job',EntityType::class ,[
-              'class' => Job::class,
-              'choice_label' =>'description'
-           ])
-           ->add('Valider',SubmitType::class);
-        $form=$formBuilder->getForm();
-
-        $form->handleRequest($request);
-        if($form->isSubmitted()){
-            $em->persist($candidat);
-            $em->flush();
-        }
-        return $this->render('job/candidature_add.html.twig',["form"=>$form->createView()]);  
-
-    }
-
+    
     #[Route('/job/create-demo', name: 'app_job')]
     public function createDemo(EntityManagerInterface  $em): Response
     {

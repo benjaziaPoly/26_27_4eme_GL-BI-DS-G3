@@ -1,0 +1,10 @@
+{% extends 'template_job.html.twig' %}
+{% block title %}
+    {{ parent () }} - Modifier Candidature
+{% endblock %}
+{% block body %}
+    <h3>Modifier Candidature</h3>
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    {{ form_end(form) }}
+{% endblock %}
